@@ -1,0 +1,143 @@
+{
+  "all_verified": true,
+  "checks_passed": 16,
+  "checks_total": 16,
+  "results": {
+    "C01_matrix_det_lemma_and_cauchy_binet_exact_Q": {
+      "k2_pairs_exact_saturation": 6,
+      "k3_triples_exact_saturation": 4,
+      "distributions_verified": 3
+    },
+    "C02_symmetric_polynomial_tail_inequality_grid": {
+      "exact_k_ek_ge_tail_ekm1_cases": 38
+    },
+    "C03_regular_m_simplex_exact_saturation_all_m_k": {
+      "regular_m_simplex_exact_saturations": 325
+    },
+    "C04_regular_k_simplex_kolmogorov_width_odd_even": {
+      "odd_even_simplex_widths_certified": 30
+    },
+    "C05_rank_free_lambda_averaging_exact_Q": {
+      "rank_free_averaging_cases": 100
+    },
+    "C06_kappa_star_complex_and_real_exact_brackets": {
+      "kappa_C": "(5.28822, 5.28823)",
+      "kappa_R": "(2.64411, 2.64412)",
+      "C_k2_lt": "10.58",
+      "C_k3_lt": "15.87",
+      "C_k10_lt": "52.89",
+      "R_k1_lt": "2.64412"
+    },
+    "C07_linear_collapse_vs_cycle9_and_cycle10_exact": {
+      "k1_to_k25_verified": 25,
+      "milestones": {
+        "k=2": {
+          "B2_C9": 128,
+          "B2_C10": 9,
+          "B2_C11": 2,
+          "gain_vs_C10_floor": 4,
+          "gain_vs_C9_floor": 64
+        },
+        "k=3": {
+          "B2_C9": 1728,
+          "B2_C10": 72,
+          "B2_C11": 3,
+          "gain_vs_C10_floor": 24,
+          "gain_vs_C9_floor": 576
+        },
+        "k=4": {
+          "B2_C9": 16384,
+          "B2_C10": 243,
+          "B2_C11": 4,
+          "gain_vs_C10_floor": 60,
+          "gain_vs_C9_floor": 4096
+        },
+        "k=6": {
+          "B2_C9": 884736,
+          "B2_C10": 1600,
+          "B2_C11": 6,
+          "gain_vs_C10_floor": 266,
+          "gain_vs_C9_floor": 147456
+        },
+        "k=10": {
+          "B2_C9": 1048576000,
+          "B2_C10": 17496,
+          "B2_C11": 10,
+          "gain_vs_C10_floor": 1749,
+          "gain_vs_C9_floor": 104857600
+        },
+        "k=13": {
+          "B2_C9": 147438174208,
+          "B2_C10": 61952,
+          "B2_C11": 13,
+          "gain_vs_C10_floor": 4765,
+          "gain_vs_C9_floor": 11341398016
+        },
+        "k=20": {
+          "B2_C9": 8796093022208000,
+          "B2_C10": 499392,
+          "B2_C11": 20,
+          "gain_vs_C10_floor": 24969,
+          "gain_vs_C9_floor": 439804651110400
+        }
+      }
+    },
+    "C08_two_sided_corridor_ratios_complex_and_real": {
+      "k=1": "<26",
+      "k=2": "<45",
+      "k=3": "<63",
+      "k=4": "<81",
+      "k=10": "<189",
+      "k=13": "<231",
+      "k=20": "<310"
+    },
+    "C09_titu_and_real_half_exponent_packing_exact": {
+      "titu_cases_certified": 144,
+      "elementary_real_4ln2_lt": "2.7726"
+    },
+    "C10_ky_fan_tail_decay_woodbury_consistency_grid": {
+      "woodbury_ky_fan_consistency_cases": 5810
+    },
+    "C11_ky_fan_strictly_surpasses_cycle8_spectral_criterion": {
+      "k=2,d=100,lam1=2/5": "tail=91/165>thresh=2/7",
+      "k=2,d=1000,lam1=9/10": "tail=317/3330>thresh=2/47",
+      "k=3,d=200,lam1=1/2": "tail=181/398>thresh=1/5",
+      "k=4,d=500,lam1=3/4": "tail=461/1996>thresh=4/33",
+      "k=5,d=1000,lam1=4/5": "tail=941/4995>thresh=5/51"
+    },
+    "C12_spectral_threshold_rounding_exact_grid": {
+      "threshold_rounding_grid_cases": 80
+    },
+    "C13_finite_n_tau_balancing_exact_Q": {
+      "finite_n_balancing_cases": 9
+    },
+    "C14_rank1_vs_general_non_pivot_separation_exact": {
+      "pivot_vs_non_pivot_separation_k3_to_50": 48
+    },
+    "C15_equiangular_boundary_ky_fan_consistency_exact": {
+      "equiangular_ky_fan_consistency_cases": 1800
+    },
+    "C16_ast_purity_audit": {
+      "violations": [],
+      "ast_clean": true
+    }
+  },
+  "files": {
+    "verify_k_linear_subcritical_law.py": {
+      "sha256": "ac84e9ab6ba94e821b9b83a4185a19dc10de543c5784ead6b8ddfec6b7e83b8b",
+      "bytes": 25638
+    },
+    "lean/QuantumKLinearSubcriticalLaw.lean": {
+      "sha256": "c0b012135f9cdb8c7d2957452093d043b8ef27627b4b6e18f50fc252fab4b75e",
+      "bytes": 27310
+    },
+    "tests/test_adversarial.py": {
+      "sha256": "d082880c813a3a2ee83780a74bc0ca397422522f4e416240e85b692ec6a20714",
+      "bytes": 11692
+    },
+    "scripts/generate_figures.py": {
+      "sha256": "bba660bf74ac51a6f354e19cd6181dade9e55262e11193cdc5c42f92f9c83895",
+      "bytes": 12473
+    }
+  }
+}

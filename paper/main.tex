@@ -1,0 +1,425 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={Linear Subcritical Law, Exact Cauchy-Binet-Sion Spectral Tail Confinement, Tight Fractional Kolmogorov Widths, Two-Sided Real-vs.-Complex Factor-2 Duality, and Universal Ky Fan Tail Decay for Quantum k-Antidistinguishability},
+  pdfauthor={Lluis Eriksson}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{openproblem}{Open Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\newcommand{\ketbra}[2]{|#1\rangle\langle#2|}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Tail}{\operatorname{Tail}}
+\newcommand{\copt}{c_{\mathrm{opt}}}
+
+\title{\textbf{Linear Subcritical Law $\limsup (\ln n)(1 - c_{\mathrm{opt}}^{\mathbb{C}}(n, k)) \le \kappa_* k$,\\ Exact Cauchy--Binet--Sion Spectral Tail Confinement, Tight Non-Pivot\\ Kolmogorov Widths, Two-Sided Real-vs.-Complex Factor-$2$ Duality,\\ and Universal Ky Fan Tail Decay for Quantum $k$-Antidistinguishability}}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\footnotesize Repository: \url{https://github.com/lluiseriksson/quantum-k-linear-subcritical-law}}
+
+\date{December 7, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For integers $n > k \ge 1$ and $\F \in \{\R, \C\}$, let $\copt^{\F}(n, k)$ denote the supremum of all thresholds $c \ge 0$ such that every ensemble of $n$ pure quantum states $\{\ket{\psi_i}\}_{i=1}^n \subset \F^d$ (across all Hilbert-space dimensions $d \ge 1$) with $\max_{i\neq j}|\braket{\psi_i}{\psi_j}| \le c$ is $k$-antidistinguishable. Prior companion studies (\texttt{ARR-2026-6CE92TMN2691MV84}, \texttt{ARR-2026-6VVM0R0WY28ZTAYF}) collapsed the subcritical asymptotic upper constant from exponential $\kappa_* 4^k k^3$ to polynomial $\kappa_* B_{\mathrm{poly}}(k)^2 = O(k^5)$ via $(k-1)$-pivot exterior-volume confinement, leaving open whether non-pivot subspaces shatter the linear pivot barrier $R_{\mathrm{pivot}}(k) \ge k$ down to $O(\sqrt{k})$ (Open Problem~2) and collapse the subcritical ceiling from $O(k^5)$ toward $O(k)$ (Open Problem~1). We resolve both problems completely and prove two further structural laws via four self-contained theorems. First, we establish the \emph{Universal Cauchy--Binet--Sion Spectral Tail Theorem}: for any weighted $k$-secant family $\{(\alpha_i, v_i)\}_{i=1}^n \subset \C \times \C^m$ ($\forall |S|=k, \exists c \in \C^k: \sum_{i\in S} c_i\alpha_i = 1, \|\sum_{i\in S} c_i v_i\|_2 \le 1$), combining the Matrix Determinant Lemma ($\det(G_S + \alpha_S\alpha_S^*) \ge 2\det(G_S)$), Cauchy--Binet, Fischer's inequality on rank-$1$ bordered principal minors, and the universal identity $k\,e_k(\lambda) \ge (\sum_{j=k}^m \lambda_j)\,e_{k-1}(\lambda)$ proves $\Tail_k(\Sigma(p)) := \sum_{j=k}^m \lambda_j(\sum_i p_i v_i v_i^*) \le k\sum_{i=1}^n p_i |\alpha_i|^2$ for every $p \in \Delta_n$---attaining \emph{exact equality} on every regular $m$-simplex of $k$-secant inradius~$1$ for all $m \ge k$. By Sion's Minimax Theorem, the fractional Kolmogorov $(k-1)$-width obeys $d_{k-1}^{\mathrm{frac}}(X) \le \sqrt{k}\,M$ (exact!), and spectral threshold rounding at $\tau = \frac{1}{2}$ gives a non-pivot subspace of dimension $\le 2k - 2$ and radius $\le \sqrt{2k}\,M$, shattering $R_{\mathrm{pivot}}(k) \ge k$ down to $O(\sqrt{k})$ and matching the exact regular $k$-simplex width $d_{k-1}(\Delta_k) = \sqrt{k + \mathbf{1}_{2\mid k}}$ within $\sqrt{2}$. Second, applying this tail law across all $r = \rank(Z_+)$ positive eigendirections of a dual witness $Z = Z_+ \oplus (-|Z_-|)$ and averaging with weights $\lambda_a$ ($\sum_{a=1}^r \lambda_a = 1$) cancels both $\lambda_a$ and $r$ identically ($\Tail_k(\Sigma_{\tilde{v}}(p)) \le k\sum p_i \|u_i\|_2^2 \le k$); letting $\tau \downarrow 0^+$ in Pythagoras-split truncated AM--GM ellipsoid convolution proves the \emph{linear subcritical ceiling} $\limsup_{n\to\infty}(\ln n)(1 - \copt^{\C}(n, k)) \le \kappa_*\, k$ ($\kappa_* \in (5.28822, 5.28823)$) for every $k \ge 1$ ($< 10.58$ at $k=2$, $< 15.87$ at $k=3$, $< 52.89$ at $k=10$---$1.05\times 10^8\times$ tighter than $4^k k^3$ and $1{,}749\times$ tighter than $O(k^5)$). Third, over $\R^{m_0}$, the real truncated ellipsoid volume ratio carries an exact half-exponent relative to $\C^{m_0} \cong \R^{2m_0}$, cutting the real upper ceiling strictly in half to $\limsup_{n\to\infty}(\ln n)(1 - \copt^{\R}(n, k)) \le \frac{\kappa_*}{2} k < 2.64412\,k$ for all $k \ge 1$ (halving even the classical $k=1$ ceiling from $5.28823$ to $2.64412$) and establishing universal exact $2\times$ complex-over-real duality on \emph{both} upper and lower bounds. Fourth, we prove an explicit finite-$n$ linear law with optimal balancing $\tau_* \asymp \sqrt{k\ln\ln n / \ln n}$ and a dimension-free \emph{Universal Ky Fan Spectral Tail Decay Law} $\sum_{j=L}^d \lambda_j(\rho(p)) < \frac{k}{L - 2k + 1}\sum_{a=1}^k \lambda_a(\rho(p)) \le \frac{k}{L - 2k + 1}$ ($\forall L \ge 2k$) for every non-$k$-antidistinguishable ensemble in any dimension $d$, yielding a new sufficient $k$-antidistinguishability criterion certifying ensembles even at $\lambda_{\max}(\rho) = 0.90 \gg \frac{1}{k+1}$. Verified in 30 constructive zero-import Lean~4.36.0 theorems (\texttt{0 sorry}, \texttt{0 Classical.choice}), 16 AST-pure exact-$\Q$ checks (\texttt{C01--C16}), and 40 adversarial \texttt{pytest} checks.
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+A finite ensemble of $n$ pure quantum states $\{\ket{\psi_i}\}_{i=1}^n \subset \F^d$ ($\F \in \{\R, \C\}$) is \emph{$k$-antidistinguishable} ($1 \le k \le n - 1$) if there exists a POVM $\{M_S\}_{S\in\binom{[n]}{k}}$ ($M_S \succeq 0$, $\sum_{|S|=k} M_S = I_d$) satisfying $\bra{\psi_i}M_S\ket{\psi_i} = 0$ for all $i \in S$ \cite{PBR12,BJOP14,Heinosaari2018,Johnston2025}. The dimension-free optimal overlap threshold is
+\[
+  \copt^{\F}(n, k) \;:=\; \inf_{d \ge 1}\,\sup\Bigl\{c \ge 0 :\; \forall\,\text{unit }\{\ket{\psi_i}\}_{i=1}^n \subset \F^d,\; \max_{i\neq j}|\braket{\psi_i}{\psi_j}| \le c \implies \{\ket{\psi_i}\}\text{ is }k\text{-anti}\Bigr\}.
+\]
+In companion work \cite{Eriksson2026KSubcrit,Eriksson2026KPoly}, unconditional subcritical convergence $\lim_{n\to\infty}\copt^{\F}(n, k) = 1$ and exact two-sided $\Theta_k(1/\ln n)$ laws were established across both $\C$ and $\R$, compressing the subcritical upper constant from exponential $\kappa_* 4^k k^3$ (greedy QR, Gen~1 \cite{Eriksson2026KSubcrit}) to polynomial $\kappa_* B_{\mathrm{poly}}(k)^2 = O(k^5)$ (penalized exterior-volume pivots, Gen~2 \cite{Eriksson2026KPoly}), while pushing the complex lower constant past the deterministic CSW plateau ($0.297553$) to $C_{\mathrm{KSW,alt2}}^{\C}(k) \to 1$ ($+236\%$). Nevertheless, three structural bottlenecks persisted:
+\begin{enumerate}[label=\textbf{(\roman*)},leftmargin=2.2em]
+  \item \textbf{Pivot Barrier $R_{\mathrm{pivot}}(k) \ge k$ (Open Problem~2 of \cite{Eriksson2026KPoly}):} Any confinement subspace spanned by $k - 1$ sample pivots hits an unconditional linear wall $R_{\mathrm{pivot}}(k) \ge k$, which coupled with Stage-1 rank-$r$ Cramer elimination ($r^{3/2}$) forced the $O(k^5)$ ceiling.
+  \item \textbf{Residual $O(k^5)$ vs.\ $\Omega(1)$ Corridor and One-Sided Real Duality (Open Problem~1 of \cite{Eriksson2026KPoly}):} Whereas lower constants obeyed exact $2\times$ real-vs.-complex duality ($C^{\C}(k) = 2 C^{\R}(k)$), the real upper bound inherited the full complex ceiling $\kappa_* B_{\mathrm{poly}}(k)^2$ via trivial inclusion $\copt^{\R} \ge \copt^{\C}$.
+  \item \textbf{High-$\lambda_{\max}$ Spectral Blind Spot:} The Cauchy--Binet Hypersimplex Spectral Theorem \cite{Eriksson2026KAnti} certifies $k$-antidistinguishability whenever $\lambda_{\max}(\rho) \le \frac{1}{k+1}$, leaving open any dimension-free spectral criterion when $\lambda_{\max}(\rho) > \frac{1}{k+1}$ is large while the remaining trace spreads across high dimension $d$.
+\end{enumerate}
+
+We shatter all three barriers simultaneously via a 10-line determinantal-minimax mechanism combining the Matrix Determinant Lemma, Cauchy--Binet, Fischer's inequality, Sion's Minimax Theorem, and rank-free $\lambda_a$-weighted spectral averaging.
+
+\begin{theorem}[Universal Cauchy--Binet--Sion Spectral Tail Law and Tight Non-Pivot $\Theta(\sqrt{k})$ Confinement]\label{thm:cbs-tail}
+Let $\{(\alpha_i, v_i)\}_{i=1}^n \subset \C \times \C^m$ ($n \ge k \ge 1$, $m \ge 1$) satisfy the weighted $k$-secant condition: for every $k$-subset $S \in \binom{[n]}{k}$, there exists $c \in \C^k$ with $\sum_{i\in S} c_i \alpha_i = 1$ and $\|\sum_{i\in S} c_i v_i\|_2 \le 1$. Set $M := \max_{1\le i\le n} |\alpha_i|$, and for any probability distribution $p \in \Delta_n$, let $\Sigma(p) := \sum_{i=1}^n p_i v_i v_i^*$ have eigenvalues $\lambda_1(\Sigma(p)) \ge \dots \ge \lambda_m(\Sigma(p)) \ge 0$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item \textbf{Exact Determinantal Ratio and Sharp Spectral Tail Bound:} For every $p \in \Delta_n$, the elementary symmetric polynomials of $\Sigma(p)$ satisfy
+  \begin{equation}\label{eq:ek-ratio}
+    e_k\bigl(\Sigma(p)\bigr) \;\le\; \left(\sum_{i=1}^n p_i |\alpha_i|^2\right) e_{k-1}\bigl(\Sigma(p)\bigr),
+  \end{equation}
+  and consequently the $(m - k + 1)$-eigenvalue tail sum obeys the exact, sharp bound
+  \begin{equation}\label{eq:tail-bound}
+    \Tail_k\bigl(\Sigma(p)\bigr) \;:=\; \sum_{j=k}^m \lambda_j\bigl(\Sigma(p)\bigr) \;\le\; k \sum_{i=1}^n p_i |\alpha_i|^2 \;\le\; k\,M^2 \qquad (\forall\, p \in \Delta_n),
+  \end{equation}
+  where empty sums ($m < k$) vanish. Moreover, for \emph{every} integer $m \ge k$, the regular $m$-simplex $\Delta_m \subset \R^m$ scaled to $k$-secant inradius $1$ (circumradius $R_{m,k} := \sqrt{\frac{k m}{m - k + 1}}$, $\alpha_i \equiv 1$) attains \emph{exact equality} $\Tail_k(\Sigma(p_{\mathrm{unif}})) = k$ in \eqref{eq:tail-bound}.
+  \item \textbf{Exact Fractional Kolmogorov Width and Non-Pivot $O(\sqrt{k})$ Threshold Rounding:} Let $\mathcal{P}_{k-1} := \{P \in \mathcal{H}_m : 0 \preceq P \preceq I_m,\; \Tr(P) \le k - 1\}$ (taken real symmetric when $(\alpha_i, v_i) \in \R \times \R^m$). Then
+  \begin{equation}\label{eq:frac-width}
+    \bigl(d_{k-1}^{\mathrm{frac}}(X)\bigr)^2 \;:=\; \min_{P \in \mathcal{P}_{k-1}}\,\max_{1\le i\le n}\, \langle v_i, (I_m - P) v_i \rangle \;=\; \max_{p \in \Delta_n}\,\Tail_k\bigl(\Sigma(p)\bigr) \;\le\; k\,M^2
+  \end{equation}
+  (attained identically on every $\Delta_m$, $m \ge k$). For any threshold $\tau \in (0, 1)$, letting $W_\tau \subset \F^m$ be the span of eigenvectors of an optimal $P^*$ with eigenvalue $\ge \tau$ yields a deterministic non-pivot subspace with $\dim_{\F}(W_\tau) \le \lfloor (k - 1)/\tau \rfloor$ and
+  \begin{equation}\label{eq:tau-rounding}
+    \max_{1\le i\le n}\,\operatorname{dist}(v_i, W_\tau) \;\le\; \sqrt{\frac{k}{1 - \tau}}\,M.
+  \end{equation}
+  In particular, at $\tau = \frac{1}{2}$, $\dim_{\F}(W_{1/2}) \le 2k - 2$ and $\max_i \operatorname{dist}(v_i, W_{1/2}) \le \sqrt{2k}\,M$, shattering the pivot-span barrier $R_{\mathrm{pivot}}(k) \ge k$ \cite{Eriksson2026KPoly} for all $k \ge 3$.
+  \item \textbf{Exact Non-Pivot Kolmogorov $(k-1)$-Width of the Regular $k$-Simplex:} For every $k \ge 1$, the regular $k$-simplex $\Delta_k \subset \R^k$ of inradius $1$ (circumradius $k$) obeys $\operatorname{dist}(0, \operatorname{aff}(S)) = 1$ for every $k$-subset $S$ and has exact Kolmogorov $(k-1)$-width
+  \begin{equation}\label{eq:simplex-width}
+    d_{k-1}(\Delta_k) \;:=\; \min_{\dim W \le k - 1}\,\max_{w \in \Delta_k}\,\operatorname{dist}(w, W) \;=\; \begin{cases} \sqrt{k}, & k\text{ odd}, \\ \sqrt{k + 1}, & k\text{ even}, \end{cases}
+  \end{equation}
+  establishing the unconditional non-pivot lower bound $R_{\mathrm{secant}}(k) \ge \sqrt{k + \mathbf{1}_{2\mid k}}$ and pinning the $(2k - 2)$-dimensional non-pivot radius within a universal factor of $\sqrt{2}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../figures/fig1_three_generation_corridor_collapse.png}
+  \caption{Three-generation subcritical corridor collapse (Theorem~\ref{thm:linear-law}). \textbf{(a)} Squared confinement radius $B(k)^2$: Gen~1 exponential $4^k k^3$ \cite{Eriksson2026KSubcrit} $\to$ Gen~2 polynomial $O(k^5)$ \cite{Eriksson2026KPoly} $\to$ Gen~3 linear $k$ ($1.05\times 10^8\times$ tighter than Gen~1 and $1{,}749\times$ tighter than Gen~2 at $k = 10$). \textbf{(b)} Total corridor ratio $U^{\F}(k)/L^{\F}(k)$ (identical for $\C$ and $\R$ by Theorem~\ref{thm:real-duality}): $< 44.5$ at $k = 2$, $< 62.9$ at $k = 3$, $< 189$ at $k = 10$, and $< 254$ at $k = 15$.}
+  \label{fig:three-gen}
+\end{figure}
+
+\begin{theorem}[Rank-Free $\lambda_a$-Averaging and the Linear Subcritical Ceiling $\kappa_*\,k$]\label{thm:linear-law}
+\leavevmode
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item \textbf{Rank-Free Spectral Tail Law:} Let $\{\ket{\psi_i}\}_{i=1}^n \subset \F^d$ ($\F \in \{\R, \C\}$) be non-$k$-antidistinguishable. Then there exists an invertible Hermitian (real symmetric if $\F = \R$) dual witness $Z = Z_+ \oplus (-|Z_-|)$ with $\rank(Z_+) = r \in \{1, \dots, k\}$, $\Tr(Z_+) = \sum_{a=1}^r \lambda_a = 1$, and $\Tr(|Z_-|) = \sum_{b=1}^m t_b < 1$, where $r + m = d$. Writing $\ket{\psi_i} = u_i \oplus v_i$ and $\tilde{v}_i := |Z_-|^{-1/2} v_i \in \F^m$, the whitened tail covariance $\Sigma_{\tilde{v}}(p) := \sum_{i=1}^n p_i \tilde{v}_i \tilde{v}_i^*$ satisfies, for every $p \in \Delta_n$,
+  \begin{equation}\label{eq:rank-free-tail}
+    \Tail_k\bigl(\Sigma_{\tilde{v}}(p)\bigr) \;\le\; k \sum_{i=1}^n p_i \|u_i\|_2^2 \;\le\; k \qquad (\forall\, 1 \le r \le k,\;\forall\, p \in \Delta_n).
+  \end{equation}
+  \item \textbf{Unconditional Linear Subcritical Law:} For every fixed integer $k \ge 1$,
+  \begin{equation}\label{eq:linear-complex-upper}
+    \limsup_{n\to\infty}\,(\ln n)\bigl(1 - \copt^{\C}(n, k)\bigr) \;\le\; \kappa_*\, k,
+  \end{equation}
+  where $\kappa_* := \min_{t > 0} 4(1 + t^{-2})\ln(1 + t) \in (5.28822, 5.28823)$. In particular, the explicit complex upper constant collapses to $< 10.58$ at $k = 2$ ($4.0\times$ tighter than \cite{Eriksson2026KSubcrit}, $4.5\times$ tighter than \cite{Eriksson2026KPoly}), $< 15.87$ at $k = 3$ ($576\times$ and $24.0\times$ tighter), $< 21.16$ at $k = 4$ ($4{,}096\times$ and $60.7\times$ tighter), and $< 52.89$ at $k = 10$ ($1.05\times 10^8\times$ and $1{,}749\times$ tighter), pinning the entire complex subcritical corridor for every $k \ge 1$ to
+  \begin{equation}\label{eq:complex-corridor}
+  \begin{aligned}
+    \max\!\bigl(C_{\mathrm{CSW}}^{\C}(k),\, C_{\mathrm{KSW,alt2}}^{\C}(k)\bigr)
+    &\;\le\; \liminf_{n\to\infty}(\ln n)\bigl(1 - \copt^{\C}(n, k)\bigr) \\
+    &\;\le\; \limsup_{n\to\infty}(\ln n)\bigl(1 - \copt^{\C}(n, k)\bigr)
+    \;\le\; \kappa_*\, k.
+  \end{aligned}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../figures/fig2_non_pivot_kolmogorov_width_and_real_complex_duality.png}
+  \caption{Non-pivot $k$-secant geometry and two-sided real-vs.-complex duality (Theorems~\ref{thm:cbs-tail} and~\ref{thm:real-duality}). \textbf{(a)} Shattering the linear pivot corridor $[k, 2k - 1]$ down to non-pivot $\Theta(\sqrt{k})$: $d_{k-1}(\Delta_k) = \sqrt{k + \mathbf{1}_{2\mid k}} \le \sqrt{2k}$ vs.\ fractional width $\sqrt{k}$. \textbf{(b)} Complete two-sided universal factor-$2$ duality across both upper and lower bounds ($U^{\C}(k) = 2 U^{\R}(k)$, $L^{\C}(k) = 2 L^{\R}(k)$), cutting the real $k = 1$ ceiling in half to $2.64412$.}
+  \label{fig:width-duality}
+\end{figure}
+
+\begin{theorem}[Real Ellipsoid Half-Exponent Law and Complete Two-Sided Factor-$2$ Duality]\label{thm:real-duality}
+\leavevmode
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item \textbf{Halved Real Linear Subcritical Ceiling:} For every fixed integer $k \ge 1$, real pure-state ensembles obey
+  \begin{equation}\label{eq:linear-real-upper}
+    \limsup_{n\to\infty}\,(\ln n)\bigl(1 - \copt^{\R}(n, k)\bigr) \;\le\; \frac{\kappa_*}{2}\, k \;<\; 2.64412\, k.
+  \end{equation}
+  In particular, for classical real state antidistinguishability ($k = 1$), this halves the prior upper constant $\kappa_* \approx 5.28823$ \cite{Eriksson2026Asymp} to $\frac{\kappa_*}{2} \in (2.64411, 2.64412)$, while real $k = 2$ obeys $\le \kappa_* < 5.28823$.
+  \item \textbf{Complete Two-Sided Factor-$2$ Real-vs.-Complex Duality:} Combined with the real lower bounds $C_{\mathrm{CSW}}^{\R}(k) = \frac{1}{2} C_{\mathrm{CSW}}^{\C}(k)$ and $C_{\mathrm{KSW,alt2}}^{\R}(k) = \frac{1}{2} C_{\mathrm{KSW,alt2}}^{\C}(k)$ \cite{Eriksson2026KPoly}, both endpoints of the subcritical corridor scale by \emph{exactly} $\frac{1}{2}$ from $\C$ to $\R$ for every $k \ge 1$:
+  \begin{equation}\label{eq:real-corridor}
+    \frac{1}{2} L^{\C}(k)
+    \;\le\; \liminf_{n\to\infty}(\ln n)\bigl(1 - \copt^{\R}(n, k)\bigr)
+    \;\le\; \limsup_{n\to\infty}(\ln n)\bigl(1 - \copt^{\R}(n, k)\bigr)
+    \;\le\; \frac{1}{2} U^{\C}(k) \;=\; \frac{\kappa_*}{2}\,k,
+  \end{equation}
+  leaving the corridor ratio $U^{\F}(k)/L^{\F}(k)$ identically invariant between $\C$ and $\R$!
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Explicit Finite-$n$ Linear Law and Universal Ky Fan Spectral Tail Decay]\label{thm:finite-kyfan}
+Let $d_{\R} := 1$, $d_{\C} := 2$, and $\kappa_*^{\F} := \frac{d_{\F}}{2}\kappa_*$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item \textbf{Explicit Non-Asymptotic Finite-$n$ Linear Bound:} For any $n > k \ge 1$, any $\tau \in (0, 1)$, and any non-$k$-antidistinguishable ensemble $\{\ket{\psi_i}\}_{i=1}^n \subset \F^d$ with $\max_{i\neq j}|\braket{\psi_i}{\psi_j}| \le 1 - \varepsilon'$ ($\varepsilon := \min(\varepsilon', \frac{1}{4})$),
+  \begin{equation}\label{eq:finite-n-linear}
+    \ln n \;\le\; d_{\F}\Bigl(k + \Bigl\lfloor \frac{k - 1}{\tau}\Bigr\rfloor\Bigr)\ln\!\left(1 + \frac{2(1 + \sqrt{k/(1-\tau)})}{\varepsilon}\right) \;+\; \frac{\kappa_*^{\F}\, k}{(1 - \tau)\,\varepsilon\,(1 - \sqrt{2\varepsilon})^2},
+  \end{equation}
+  where at $k = 1$ one may set $\tau = 0$ directly. Balancing $\tau \asymp \sqrt{k\ln\ln n / \ln n}$ for $k \ge 2$ yields the quantitative second-order rate
+  \begin{equation}\label{eq:second-order}
+    1 - \copt^{\F}(n, k) \;\le\; \frac{\kappa_*^{\F}\, k}{\ln n}\left(1 + O\!\left(\sqrt{\frac{k\,\ln\ln n}{\ln n}}\right)\right).
+  \end{equation}
+  \item \textbf{Universal Dimension-Free Ky Fan Spectral Tail Decay:} Let $\{\ket{\psi_i}\}_{i=1}^n \subset \F^d$ be any non-$k$-antidistinguishable ensemble in \emph{any} Hilbert-space dimension $d \ge 1$, and let $\rho(p) := \sum_{i=1}^n p_i \ketbra{\psi_i}{\psi_i}$ ($p \in \Delta_n$) have eigenvalues $\lambda_1(\rho(p)) \ge \dots \ge \lambda_d(\rho(p)) \ge 0$. Then for every integer $L \ge 2k$,
+  \begin{equation}\label{eq:ky-fan-tail}
+    \sum_{j=L}^d \lambda_j\bigl(\rho(p)\bigr) \;<\; \frac{k}{L - 2k + 1}\sum_{a=1}^k \lambda_a\bigl(\rho(p)\bigr) \;\le\; \frac{k}{L - 2k + 1}.
+  \end{equation}
+  Equivalently, if \emph{any} weighted average state $\rho(p)$ of $\{\ket{\psi_i}\}_{i=1}^n \subset \F^d$ satisfies $\sum_{j=L}^d \lambda_j(\rho(p)) \ge \frac{k}{L - 2k + 1}\sum_{a=1}^k \lambda_a(\rho(p))$ (in particular, $\ge \frac{k}{L - 2k + 1}$) for some $L \ge 2k$, then $\{\ket{\psi_i}\}_{i=1}^n$ is \emph{unconditionally $k$-antidistinguishable}---certifying ensembles even when $\lambda_{\max}(\rho) \gg \frac{1}{k+1}$ (e.g.\ $\lambda_1 = 0.90 > \frac{1}{3}$ at $k = 2, d = 1{,}000$, where the spectral criterion of \cite{Eriksson2026KAnti} fails completely).
+\end{enumerate}
+\end{theorem}
+
+\section{Proof of Theorem~\texorpdfstring{\ref{thm:cbs-tail}}{1}: Cauchy--Binet--Sion Spectral Tail Confinement}
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3.3pt}
+  \caption{Three-generation collapse of the subcritical upper constant $U^{\C}(k) = \kappa_* B(k)^2$ and corridor ratio $U^{\F}(k)/L^{\F}(k)$ (identical for $\C$ and $\R$ by Theorem~\ref{thm:real-duality}; real ceilings equal $\frac{1}{2}U^{\C}(k)$), certified in \texttt{C06--C08}.}
+  \label{tab:three-gen}
+  \begin{tabular}{@{}ccccccccc@{}}
+    \toprule
+    $k$ & Gen~1 $4^k k^3$ & Gen~2 $B_{\mathrm{poly}}^2$ & Gen~3 $B^2$ & Gain vs.\ Gen~1 & Gain vs.\ Gen~2 & $U^{\C}(k)$ & $U^{\R}(k)$ & $U^{\F}/L^{\F}$ \\
+    \midrule
+    $1$ & $4$ & $1$ & $\mathbf{1}$ & $4.0\times$ & $1.0\times$ & $5.29$ & $\mathbf{2.65}$ & $<25.6$ \\
+    $2$ & $128$ & $9$ & $\mathbf{2}$ & $\mathbf{64.0\times}$ & $\mathbf{4.5\times}$ & $\mathbf{10.58}$ & $\mathbf{5.29}$ & $\mathbf{<44.5}$ \\
+    $3$ & $1{,}728$ & $72$ & $\mathbf{3}$ & $\mathbf{576\times}$ & $\mathbf{24.0\times}$ & $\mathbf{15.87}$ & $\mathbf{7.94}$ & $\mathbf{<62.9}$ \\
+    $4$ & $16{,}384$ & $243$ & $\mathbf{4}$ & $\mathbf{4{,}096\times}$ & $\mathbf{60.8\times}$ & $\mathbf{21.16}$ & $\mathbf{10.58}$ & $\mathbf{<81.0}$ \\
+    $6$ & $884{,}736$ & $1{,}600$ & $\mathbf{6}$ & $\mathbf{1.47\times 10^5\times}$ & $\mathbf{266.7\times}$ & $\mathbf{31.73}$ & $\mathbf{15.87}$ & $\mathbf{<117}$ \\
+    $10$ & $1.049\times 10^9$ & $17{,}496$ & $\mathbf{10}$ & $\mathbf{1.05\times 10^8\times}$ & $\mathbf{1{,}749.6\times}$ & $\mathbf{52.89}$ & $\mathbf{26.45}$ & $\mathbf{<189}$ \\
+    $13$ & $1.474\times 10^{11}$ & $61{,}952$ & $\mathbf{13}$ & $\mathbf{1.13\times 10^{10}\times}$ & $\mathbf{4{,}765.5\times}$ & $\mathbf{68.75}$ & $\mathbf{34.38}$ & $\mathbf{<231}$ \\
+    $20$ & $8.796\times 10^{15}$ & $499{,}392$ & $\mathbf{20}$ & $\mathbf{4.40\times 10^{14}\times}$ & $\mathbf{24{,}969.6\times}$ & $\mathbf{105.77}$ & $\mathbf{52.89}$ & $\mathbf{<310}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cbs-tail}]
+\textbf{(a) Exact determinantal spectral tail bound.} Fix any $k$-subset $S \in \binom{[n]}{k}$, let $V_S \in \C^{m\times k}$ have columns $\{v_i\}_{i\in S}$, let $G_S := V_S^* V_S \succeq 0$, and let $\alpha_S := (\overline{\alpha_i})_{i\in S}^\top \in \C^k$ so that $\alpha_S^* c = \sum_{i\in S} c_i\alpha_i$.
+
+\emph{Step 1 (Matrix Determinant Lemma):} We claim
+\begin{equation}\label{eq:det-doubling}
+  \det\bigl(G_S + \alpha_S \alpha_S^*\bigr) \;\ge\; 2\,\det(G_S) \qquad \forall\, S \in \binom{[n]}{k}.
+\end{equation}
+If $\det(G_S) = 0$, then $G_S + \alpha_S\alpha_S^* \succeq 0$ gives $\det(G_S + \alpha_S\alpha_S^*) \ge 0 = 2\det(G_S)$ trivially. If $G_S \succ 0$, let $c \in \C^k$ witness $\alpha_S^* c = 1$ and $c^* G_S c = \|V_S c\|_2^2 \le 1$. By Cauchy--Schwarz in the $G_S$-inner product, $1 = |\alpha_S^* c|^2 \le (c^* G_S c)(\alpha_S^* G_S^{-1} \alpha_S) \le \alpha_S^* G_S^{-1} \alpha_S$. By the Matrix Determinant Lemma (Lean Theorem~4, \texttt{C01}),
+\[
+  \det\bigl(G_S + \alpha_S \alpha_S^*\bigr) \;=\; \det(G_S)\bigl(1 + \alpha_S^* G_S^{-1} \alpha_S\bigr) \;\ge\; 2\,\det(G_S).
+\]
+
+\emph{Step 2 (Cauchy--Binet):} Fix any $p \in \Delta_n$, set $\phi_i := (\overline{\alpha_i}, v_i) \in \C \oplus \C^m$ (so the $k\times k$ Gram matrix of $\{\phi_i\}_{i\in S}$ is $\alpha_S\alpha_S^* + G_S$), and define the bordered $(1 + m)\times(1 + m)$ PSD covariance
+\[
+  \tilde{\Sigma}(p) \;:=\; \sum_{i=1}^n p_i \phi_i \phi_i^* \;=\; \begin{pmatrix} A & b^* \\ b & \Sigma(p) \end{pmatrix}, \qquad A \;:=\; \sum_{i=1}^n p_i |\alpha_i|^2 \;\le\; M^2.
+\]
+Multiplying \eqref{eq:det-doubling} by $\prod_{i\in S} p_i \ge 0$, summing over all $S \in \binom{[n]}{k}$, and applying the Cauchy--Binet formula for $e_k(X^* X) = \sum_{|S|=k}\det(X_S^* X_S)$ yields
+\begin{equation}\label{eq:cb-doubling}
+  e_k\bigl(\tilde{\Sigma}(p)\bigr) \;=\; \sum_{|S|=k}\!\left(\prod_{i\in S} p_i\right)\det\bigl(G_S + \alpha_S\alpha_S^*\bigr) \;\ge\; 2\sum_{|S|=k}\!\left(\prod_{i\in S} p_i\right)\det(G_S) \;=\; 2\,e_k\bigl(\Sigma(p)\bigr).
+\end{equation}
+
+\emph{Step 3 (Fischer's Inequality on Rank-$1$ Bordered Principal Minors):} Choose a unitary basis of $\C^m$ diagonalizing $\Sigma(p) = \diag(\lambda_1, \dots, \lambda_m)$ ($\lambda_1 \ge \dots \ge \lambda_m \ge 0$). Since $e_k(\tilde{\Sigma}(p))$ equals the sum of all $k \times k$ principal minors of $\tilde{\Sigma}(p)$, partition the $k$-index sets into those excluding index~$0$ (which sum to $e_k(\Sigma(p))$) and those of the form $\{0\} \cup J$ with $J \in \binom{[m]}{k-1}$. Because every principal submatrix $\tilde{\Sigma}_{\{0\}\cup J} \succeq 0$ is positive semidefinite with diagonal block $\Sigma_J = \diag(\lambda_j)_{j\in J}$, Fischer's inequality (explicitly $\det\tilde{\Sigma}_{\{0\}\cup J} = (\prod_{j\in J}\lambda_j)(A - \sum_{j\in J}|b_j|^2/\lambda_j) \le A\prod_{j\in J}\lambda_j$ when all $\lambda_j > 0$, and $0 \le 0$ if some $\lambda_j = 0$; Lean Theorem~5) gives
+\[
+  e_k\bigl(\tilde{\Sigma}(p)\bigr) \;\le\; e_k\bigl(\Sigma(p)\bigr) + A\sum_{|J|=k-1}\prod_{j\in J}\lambda_j \;=\; e_k\bigl(\Sigma(p)\bigr) + A\,e_{k-1}\bigl(\Sigma(p)\bigr).
+\]
+Combining this with \eqref{eq:cb-doubling} proves \eqref{eq:ek-ratio}: $e_k(\Sigma(p)) \le A\,e_{k-1}(\Sigma(p))$ (\texttt{C01}).
+
+\emph{Step 4 (Exact Symmetric-Polynomial Tail Identity):} If $m < k$ or $e_{k-1}(\Sigma(p)) = 0$, then $\rank(\Sigma(p)) \le k - 2 < k$, so $\lambda_k = \dots = \lambda_m = 0$ and $\Tail_k(\Sigma(p)) = 0 \le k A$ trivially. Otherwise $e_{k-1}(\Sigma(p)) > 0$. Expanding $k\,e_k(\lambda)$ by grouping each $k$-subset $I = J \cup \{j\}$ over its $k$ subsets $J$ of size $k - 1$, and noting that for \emph{every} $J \in \binom{[m]}{k-1}$ the $(m - k + 1)$ indices outside $J$ have sum at least the sum of the $(m - k + 1)$ smallest eigenvalues $\lambda_k, \dots, \lambda_m$, gives (Lean Theorems~1--3, \texttt{C02})
+\[
+  k\,e_k\bigl(\Sigma(p)\bigr) \;=\; \sum_{|J|=k-1}\!\left(\prod_{a\in J}\lambda_a\right)\!\left(\sum_{j\notin J}\lambda_j\right) \;\ge\; \left(\sum_{j=k}^m \lambda_j\right)\sum_{|J|=k-1}\prod_{a\in J}\lambda_a \;=\; \Tail_k\bigl(\Sigma(p)\bigr)\,e_{k-1}\bigl(\Sigma(p)\bigr).
+\]
+Dividing by $e_{k-1}(\Sigma(p)) > 0$ and applying \eqref{eq:ek-ratio} yields \eqref{eq:tail-bound}: $\Tail_k(\Sigma(p)) \le k A \le k M^2$!
+
+\emph{Exact saturation on every regular $m$-simplex ($m \ge k$):} Let $v_1, \dots, v_{m+1} \in \R^m$ be the vertices of a regular $m$-simplex of circumradius $R_{m,k} = \sqrt{\frac{k m}{m - k + 1}}$, so $\|v_i\|_2^2 = R_{m,k}^2$ and $\langle v_i, v_j\rangle = -\frac{R_{m,k}^2}{m}$ ($i \neq j$). For any $k$-subset $S$, the centroid $\bar{v}_S := \frac{1}{k}\sum_{i\in S} v_i$ satisfies $\|\bar{v}_S\|_2^2 = \frac{1}{k^2}(k R_{m,k}^2 - k(k-1)\frac{R_{m,k}^2}{m}) = R_{m,k}^2\frac{m - k + 1}{k m} = 1$ (and is orthogonal to $v_i - v_j$ for $i, j \in S$, so $\operatorname{dist}(0, \operatorname{aff}(S)) = 1$). Under uniform weights $p_i = \frac{1}{m+1}$, $\Sigma(p_{\mathrm{unif}}) = \frac{R_{m,k}^2}{m} I_m = \frac{k}{m - k + 1} I_m$, whose tail sum equals $(m - k + 1)\cdot\frac{k}{m - k + 1} = k$ identically (Lean Theorem~6, \texttt{C03})!
+
+\textbf{(b) Sion minimax and spectral threshold rounding.} Both $\mathcal{P}_{k-1} = \{0 \preceq P \preceq I_m : \Tr(P) \le k - 1\}$ and $\Delta_n$ are nonempty compact convex sets, and $(P, p) \mapsto \sum_{i=1}^n p_i\langle v_i, (I_m - P)v_i\rangle = \Tr((I_m - P)\Sigma(p))$ is continuous and bilinear. By Sion's Minimax Theorem and Ky Fan's variational principle ($\min_{P\in\mathcal{P}_{k-1}}\Tr((I_m - P)\Sigma(p)) = \sum_{j=k}^m \lambda_j(\Sigma(p))$),
+\[
+  \min_{P \in \mathcal{P}_{k-1}}\max_{1\le i\le n}\langle v_i, (I_m - P)v_i\rangle \;=\; \max_{p \in \Delta_n}\min_{P \in \mathcal{P}_{k-1}}\Tr\bigl((I_m - P)\Sigma(p)\bigr) \;=\; \max_{p \in \Delta_n}\Tail_k\bigl(\Sigma(p)\bigr) \;\le\; k\,M^2,
+\]
+proving \eqref{eq:frac-width} (when $(\alpha_i, v_i) \in \R \times \R^m$, replacing $P^*$ by $\frac{1}{2}(P^* + \overline{P^*})$ preserves $\mathcal{P}_{k-1}$ and the objective). Let $P^* \in \mathcal{P}_{k-1}$ attain the minimum, and for any $\tau \in (0, 1)$, let $W_\tau$ be the span of all eigenvectors of $P^*$ with eigenvalue $\ge \tau$. By Markov's inequality on eigenvalues, $\tau\,\dim(W_\tau) \le \Tr(P^*) \le k - 1$, so $\dim(W_\tau) \le \lfloor (k - 1)/\tau \rfloor$ (Lean Theorem~8, \texttt{C12}). On $W_\tau^\perp$, every eigenvalue of $P^*$ is $< \tau$, hence $I_m - P^* \succeq (1 - \tau)\Pi_{W_\tau^\perp}$, i.e., $\Pi_{W_\tau^\perp} \preceq \frac{1}{1 - \tau}(I_m - P^*)$. Therefore, for every $i \in [n]$,
+\[
+  \operatorname{dist}(v_i, W_\tau)^2 \;=\; \langle v_i, \Pi_{W_\tau^\perp} v_i\rangle \;\le\; \frac{1}{1 - \tau}\langle v_i, (I_m - P^*)v_i\rangle \;\le\; \frac{k\,M^2}{1 - \tau},
+\]
+proving \eqref{eq:tau-rounding}.
+
+\textbf{(c) Exact Kolmogorov $(k-1)$-width of $\Delta_k$.} Let $\Delta_k = \{w_1, \dots, w_{k+1}\} \subset \R^k$ be the regular $k$-simplex of circumradius $k$ (inradius $1$). Any $(k - 1)$-subspace $W = u^\perp$ ($\|u\|_2 = 1$) defines $y_i := \langle u, w_i\rangle$ obeying $\sum_{i=1}^{k+1} y_i = 0$ and $\sum_{i=1}^{k+1} y_i^2 = (k+1)u^\top \Sigma(p_{\mathrm{unif}}) u = k(k+1)$; conversely, every $y \in \R^{k+1}$ with $\sum y_i = 0$ and $\sum y_i^2 = k(k+1)$ arises from a unique unit vector $u \in \R^k$. Set $M := \max_{1\le i\le k+1}|y_i|$. If $k$ is odd, then $(k+1)M^2 \ge \sum y_i^2 = k(k+1) \implies M \ge \sqrt{k}$, attained identically by placing $+\sqrt{k}$ on $(k+1)/2$ coordinates and $-\sqrt{k}$ on $(k+1)/2$ coordinates. If $k$ is even ($k + 1$ odd), the strictly convex function $y \mapsto \sum_{i=1}^{k+1} y_i^2$ on the compact polytope $\{y \in [-M, M]^{k+1} : \sum y_i = 0\}$ attains its maximum at an extreme point, which has at most one coordinate strictly inside $(-M, M)$; parity of $k + 1$ and $\sum y_i = 0$ force that single coordinate to be $0$ and the remaining $k$ coordinates to be $k/2$ copies of $+M$ and $k/2$ copies of $-M$, so $k(k+1) = \sum y_i^2 \le k M^2 \implies M \ge \sqrt{k + 1}$ (Lean Theorem~7, \texttt{C04}), attained identically by $y = (0, +\sqrt{k+1}, \dots, -\sqrt{k+1})$. This proves \eqref{eq:simplex-width}, and $k + \mathbf{1}_{2\mid k} \le 2k$ (Lean Theorem~22, \texttt{C14}) pins the $(2k-2)$-width within $\sqrt{2}$.
+\end{proof}
+
+\section{Proof of Theorems~\texorpdfstring{\ref{thm:linear-law}}{2} and~\texorpdfstring{\ref{thm:real-duality}}{3}: Rank-Free Averaging, Linear Ceiling, and Real Half-Exponent Duality}
+
+\begin{proof}[Proof of Theorem~\ref{thm:linear-law}]
+\textbf{(a) Invertible dual witness and rank-free $\lambda_a$-averaging.} Because $\{\ket{\psi_i}\}_{i=1}^n \subset \F^d$ is non-$k$-antidistinguishable, SDP duality \cite{Eriksson2026KAnti} yields a nonzero Hermitian matrix $Z_0$ ($\F$-symmetric when $\F = \R$, via $Z_0 \mapsto \frac{1}{2}(Z_0 + \overline{Z_0})$ since every $W_S$ is real) with $\Tr(Z_0) > 0$ and $\Pi_{W_S^\perp} Z_0 \Pi_{W_S^\perp} \preceq 0$ for all $S \in \binom{[n]}{k}$. If $E_0 := \ker(Z_0) \neq \{0\}$, replace $Z_0$ by $Z_0 - \delta \Pi_{E_0}$ with $0 < \delta < \Tr(Z_0)/\dim(E_0)$; this preserves $\Tr(Z) > 0$ and $\Pi_{W_S^\perp} Z \Pi_{W_S^\perp} \preceq 0$ while ensuring $\ker(Z) = \{0\}$. Normalizing so $\Tr(Z_+) = 1$ gives $Z = Z_+ \oplus (-|Z_-|)$ with $Z_+ = \diag(\lambda_1, \dots, \lambda_r)$ ($\lambda_a > 0$, $\sum_{a=1}^r \lambda_a = 1$, $1 \le r \le k$ since $\dim(W_S^\perp) \ge d - k$ prevents $r > k$ from satisfying $\Pi_{W_S^\perp} Z \Pi_{W_S^\perp} \preceq 0$) and $|Z_-| = \diag(t_1, \dots, t_m) \succ 0$ ($\sum_{b=1}^m t_b < 1$, $r + m = d$).
+
+Write $\ket{\psi_i} = u_i \oplus v_i \in \F^r \oplus \F^m$ ($\|u_i\|_2^2 + \|v_i\|_2^2 = 1$), $\tilde{u}_i := Z_+^{-1/2} u_i$, and $\tilde{v}_i := |Z_-|^{-1/2} v_i$. By Universal Right-Inverse Contraction Duality \cite{Eriksson2026KSubcrit}, for every $k$-subset $S \in \binom{[n]}{k}$ there exists $C_S \in \F^{k \times r}$ with $\tilde{U}_S C_S = I_r$ and $\|\tilde{V}_S C_S\|_{\mathrm{op}} \le 1$. (Directly: for each $a \in \{1, \dots, r\}$, Fenchel duality for the finite-dimensional quadratic program $\min\{\|\tilde{V}_S c\|_2 : \tilde{U}_S c = e_a\}$ equals $\sup\{|\langle \tilde{w}_+, e_a\rangle| : \|\tilde{w}_-\|_2 \le 1,\; \tilde{U}_S^*\tilde{w}_+ + \tilde{V}_S^*\tilde{w}_- = 0\} \le 1$ because $(\tilde{w}_+, \tilde{w}_-) \perp \operatorname{range}(\tilde{\Psi}_S) \implies \|\tilde{w}_+\|_2 \le \|\tilde{w}_-\|_2 \le 1$.)
+
+Now fix any $p \in \Delta_n$ and set $\Sigma_{\tilde{v}}(p) := \sum_{i=1}^n p_i \tilde{v}_i \tilde{v}_i^*$. For \emph{each} eigendirection $a \in \{1, \dots, r\}$, let $\alpha_i^{(a)} := (\tilde{u}_i)_a = (u_i)_a / \sqrt{\lambda_a}$. Taking $c := C_S e_a \in \F^k$ gives $\sum_{i\in S} c_i \alpha_i^{(a)} = 1$ and $\|\sum_{i\in S} c_i \tilde{v}_i\|_2 \le 1$ for every $|S| = k$. Applying Theorem~\ref{thm:cbs-tail}(a) \eqref{eq:tail-bound} to $\{(\alpha_i^{(a)}, \tilde{v}_i)\}_{i=1}^n$ yields, for every $a \in \{1, \dots, r\}$,
+\[
+  \Tail_k\bigl(\Sigma_{\tilde{v}}(p)\bigr) \;\le\; k \sum_{i=1}^n p_i |\alpha_i^{(a)}|^2 \;=\; \frac{k}{\lambda_a} \sum_{i=1}^n p_i |(u_i)_a|^2.
+\]
+Crucially, $\Sigma_{\tilde{v}}(p)$ is \emph{independent of $a$}! Multiplying the $a$-th inequality by $\lambda_a > 0$ and summing over $a = 1, \dots, r$ cancels $\lambda_a$ identically (Lean Theorem~9, \texttt{C05}):
+\[
+  \Tail_k\bigl(\Sigma_{\tilde{v}}(p)\bigr) \;=\; \left(\sum_{a=1}^r \lambda_a\right)\Tail_k\bigl(\Sigma_{\tilde{v}}(p)\bigr)
+  \;\le\; k \sum_{i=1}^n p_i \left(\sum_{a=1}^r |(u_i)_a|^2\right)
+  \;=\; k \sum_{i=1}^n p_i \|u_i\|_2^2 \;\le\; k,
+\]
+proving \eqref{eq:rank-free-tail}!
+
+\textbf{(b) Linear subcritical upper ceiling.} Fix any threshold $\tau \in (0, 1)$ (or $\tau = 0$ when $k = 1$, where $\mathcal{P}_0 = \{0\}$). By Sion's Minimax Theorem on $\mathcal{P}_{k-1}$ and $\Delta_n$ applied to \eqref{eq:rank-free-tail}, there exists $P^* \in \mathcal{P}_{k-1}$ with $\max_{1\le i\le n}\langle \tilde{v}_i, (I_m - P^*)\tilde{v}_i\rangle \le k$. Letting $W_\tau \subset \F^m$ be the span of eigenvectors of $P^*$ with eigenvalue $\ge \tau$ ($\dim_{\F}(W_\tau) \le \lfloor (k - 1)/\tau \rfloor$), we obtain $\|\Pi_{W_\tau^\perp}\tilde{v}_i\|_2^2 \le \frac{k}{1 - \tau} =: B_\tau^2$ for every $i \in [n]$.
+
+Define the fixed-dimension subspace $W_{\mathrm{full}} := \F^r \oplus |Z_-|^{1/2} W_\tau \subset \F^d$ ($\dim_{\F}(W_{\mathrm{full}}) \le r + \lfloor (k-1)/\tau \rfloor \le k + \lfloor (k-1)/\tau \rfloor$), and decompose $\ket{\psi_i} = g_i + y_i$ with
+\[
+  y_i \;:=\; 0 \oplus |Z_-|^{1/2}\bigl(\Pi_{W_\tau^\perp}\tilde{v}_i\bigr) \;\in\; B_\tau\,\mathcal{E}_T, \qquad
+  g_i \;:=\; u_i \oplus |Z_-|^{1/2}\bigl(\Pi_{W_\tau}\tilde{v}_i\bigr) \;\in\; W_{\mathrm{full}},
+\]
+where $\mathcal{E}_T := \{y \in \F^m : \sum_{b=1}^m |y_b|^2 / t_b \le 1\}$. Because $\sum_{b=1}^m t_b < 1$, $\|y_i\|_2^2 = \sum_{b=1}^m t_b |(\Pi_{W_\tau^\perp}\tilde{v}_i)_b|^2 \le B_\tau^2$, hence $\|g_i\|_2 = \|\ket{\psi_i} - y_i\|_2 \le 1 + B_\tau$. Feeding this confinement decomposition ($\dim_{\C}(W_{\mathrm{full}}) \le k + \lfloor (k-1)/\tau\rfloor$, independent of $n$ and $d$, and squared radius $B_\tau^2 = \frac{k}{1 - \tau}$) into the Pythagoras-split truncated AM--GM ellipsoid convolution of \cite{Eriksson2026KSubcrit} (re-derived for both $\C$ and $\R$ in the proof of Theorem~\ref{thm:real-duality} below) yields, for every fixed $\tau \in (0, 1)$,
+\[
+  \limsup_{n\to\infty}\,(\ln n)\bigl(1 - \copt^{\C}(n, k)\bigr) \;\le\; \kappa_*\, B_\tau^2 \;=\; \frac{\kappa_*\, k}{1 - \tau}.
+\]
+Letting $\tau \downarrow 0^+$ establishes \eqref{eq:linear-complex-upper}. Pairing with the lower bounds of \cite{Eriksson2026KSubcrit,Eriksson2026KPoly} yields \eqref{eq:complex-corridor}, with all explicit milestones in Table~\ref{tab:three-gen} certified in \texttt{C06--C08} and Lean Theorems~10--16.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:real-duality}]
+Let $\{\ket{\psi_i}\}_{i=1}^n \subset \R^d$ be non-$k$-antidistinguishable with $\max_{i\neq j}|\braket{\psi_i}{\psi_j}| \le 1 - \varepsilon'$, and set $\varepsilon := \min(\varepsilon', \frac{1}{4}) \in (0, \frac{1}{4}]$ and $\Delta_\varepsilon := \sqrt{2\varepsilon} - 2\varepsilon = \sqrt{2\varepsilon}(1 - \sqrt{2\varepsilon}) > 0$. By Theorem~\ref{thm:linear-law}(a)--(b) over $\F = \R$, for any fixed $\tau \in (0, 1)$ (or $\tau = 0$ at $k = 1$), we obtain the \emph{real} decomposition $\ket{\psi_i} = g_i + y_i$ with $g_i \in \overline{B_{W_{\mathrm{full}}}(0, 1 + B_\tau)} \subset \R^D$ ($D := \dim_{\R}(W_{\mathrm{full}}) \le k + \lfloor (k - 1)/\tau \rfloor$) and $y_i \in B_\tau\,\mathcal{E}_T^{\R} \subset \R^m$ ($B_\tau^2 = \frac{k}{1 - \tau}$).
+
+Cover $\overline{B_{W_{\mathrm{full}}}(0, 1 + B_\tau)} \subset \R^D$ by Euclidean balls of radius $\varepsilon$; standard volume packing requires at most $N_{\mathrm{head}}^{\R} \le \bigl(1 + \frac{2(1 + B_\tau)}{\varepsilon}\bigr)^D$ balls. By pigeonhole, some bucket holds $n_0 \ge n / N_{\mathrm{head}}^{\R}$ states with $\|g_i - g_j\|_2 \le 2\varepsilon$, hence $\|y_i - y_j\|_2 \ge \|\ket{\psi_i} - \ket{\psi_j}\|_2 - 2\varepsilon \ge \Delta_\varepsilon$ for all distinct $i \neq j$ in the bucket.
+
+Fix parameters $\beta, \theta \in (0, 1)$, set $\eta := \beta\Delta_\varepsilon^2 / 4$, and let $I_{\mathrm{big}} := \{b \in [m] : B_\tau^2 t_b > \eta\}$ ($m_0 := |I_{\mathrm{big}}| < \frac{4 B_\tau^2}{\beta\Delta_\varepsilon^2}$). On $I_{\mathrm{small}} := [m]\setminus I_{\mathrm{big}}$, every $y_i \in B_\tau\mathcal{E}_T^{\R}$ satisfies $\|y_{i,\mathrm{small}}\|_2^2 \le \eta$, so by Pythagoras $\|y_{i,\mathrm{big}} - y_{j,\mathrm{big}}\|_2^2 \ge (1 - \beta)\Delta_\varepsilon^2$. If $m_0 = 0$, then $n_0 \le 1$ and $\ln n \le \ln N_{\mathrm{head}}^{\R}$. For $m_0 \ge 1$, Euclidean balls of radius $R_{\mathrm{pack}} := \frac{1}{2}\sqrt{1 - \beta}\,\Delta_\varepsilon$ centered at $\{y_{i,\mathrm{big}}\}_{i=1}^{n_0}$ in $\R^{m_0}$ are pairwise disjoint, and by coordinate-wise Titu's lemma (Lean Theorem~13, \texttt{C09}), every $z \in B_\tau\mathcal{E}_{T,\mathrm{big}}^{\R}$ and $w \in B_{\R^{m_0}}(0, R_{\mathrm{pack}})$ obey
+\[
+  \sum_{b\in I_{\mathrm{big}}} \frac{(z_b + w_b)^2}{\frac{B_\tau^2 t_b}{\theta} + \frac{R_{\mathrm{pack}}^2}{1 - \theta}} \;\le\; \theta\sum_{b\in I_{\mathrm{big}}}\frac{z_b^2}{B_\tau^2 t_b} + (1 - \theta)\sum_{b\in I_{\mathrm{big}}}\frac{w_b^2}{R_{\mathrm{pack}}^2} \;\le\; 1.
+\]
+Now compare \emph{real} $m_0$-dimensional volumes in $\R^{m_0}$ (the unit-ball volume $\omega_{m_0}$ cancels identically without any Gamma functions!): the enclosing ellipsoid has semi-axes $R_{\mathrm{pack}}\sqrt{\frac{1}{1-\theta} + \frac{B_\tau^2 t_b}{\theta R_{\mathrm{pack}}^2}}$, so each coordinate enters with \emph{exact exponent $\frac{1}{2}$} instead of $1$ (as in $\C^{m_0} \cong \R^{2m_0}$; Lean Theorem~17)! Applying AM--GM with $\sum_{b\in I_{\mathrm{big}}} t_b < 1$ yields
+\begin{equation}\label{eq:real-half-vol}
+  n_0 \;\le\; \prod_{b\in I_{\mathrm{big}}}\left(\frac{1}{1 - \theta} + \frac{B_\tau^2 t_b}{\theta R_{\mathrm{pack}}^2}\right)^{\!1/2}
+  \;\le\; \left(\frac{1}{1 - \theta} + \frac{B_\tau^2}{\theta m_0 R_{\mathrm{pack}}^2}\right)^{\!m_0 / 2}.
+\end{equation}
+Setting $y := \frac{m_0\Delta_\varepsilon^2}{2 B_\tau^2} \in (0, \frac{2}{\beta})$ (so $m_0 R_{\mathrm{pack}}^2 = \frac{1-\beta}{2} B_\tau^2 y$) and taking logarithms yields
+\begin{equation}\label{eq:real-log-pack}
+  \ln n \;\le\; D\ln\!\left(1 + \frac{2(1 + B_\tau)}{\varepsilon}\right) \;+\; \frac{1}{2}\cdot\frac{B_\tau^2}{\varepsilon(1 - \sqrt{2\varepsilon})^2}\cdot y\ln\!\left(\frac{1}{1 - \theta} + \frac{2}{\theta(1 - \beta)y}\right).
+\end{equation}
+Exactly as in \cite{Eriksson2026KSubcrit}, maximizing the strictly increasing concave function $y\mapsto y\ln(\frac{1}{1-\theta} + \frac{2}{\theta(1-\beta)y})$ at $y = \frac{2}{\beta}$ and minimizing over $(\beta, \theta) \in (0, 1)^2$ via Cauchy--Schwarz (Lean Theorem~14, \texttt{C06}) yields $\kappa_* \in (5.28822, 5.28823)$, multiplied here by the exact half-factor $\frac{1}{2}$! Since $\varepsilon = 1 - \copt^{\R}(n, k) \to 0^+$ as $n \to \infty$ while $D$ is fixed independent of $n$, we obtain $\limsup_{n\to\infty}(\ln n)(1 - \copt^{\R}(n, k)) \le \frac{\kappa_*}{2} B_\tau^2 = \frac{\kappa_* k}{2(1-\tau)}$. Letting $\tau \downarrow 0^+$ proves \eqref{eq:linear-real-upper} (Lean Theorems~18--19, \texttt{C06}). Combining with $L^{\R}(k) = \frac{1}{2} L^{\C}(k)$ from \cite{Eriksson2026KPoly} establishes \eqref{eq:real-corridor} and exact corridor-ratio invariance $U^{\R}(k)/L^{\R}(k) = U^{\C}(k)/L^{\C}(k)$ (Lean Theorems~20--21, \texttt{C08}).
+\end{proof}
+
+\section{Proof of Theorem~\texorpdfstring{\ref{thm:finite-kyfan}}{4}: Finite-\texorpdfstring{$n$}{n} Linear Law and Universal Ky Fan Spectral Tail Decay}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../figures/fig3_ky_fan_spectral_tail_decay_and_certification_zone.png}
+  \caption{Universal Ky Fan Spectral Tail Decay and new certification region (Theorem~\ref{thm:finite-kyfan}(b)). \textbf{(a)} Spectral tail sums $\sum_{j=L}^d \lambda_j(\rho)$ vs.\ the universal non-$k$-antidistinguishable ceiling $\frac{k}{L - 2k + 1}$ ($k = 2, d = 100$): ensembles with $\lambda_1 = 0.40$ or $0.70$ ($> 1/3$) enter the green certification zone, while non-$2$-antidistinguishable Woodbury lifts remain strictly below. \textbf{(b)} Maximum certifiable $\lambda_1(\rho)$ (uniform tail) vs.\ Hilbert dimension $d$, surging past $\frac{1}{k+1}$ to $1 - O(k/d)$ ($> 0.99$ at $k = 2, d = 1{,}000$).}
+  \label{fig:kyfan}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite-kyfan}]
+\textbf{(a) Explicit finite-$n$ linear law and second-order rate.} Equation \eqref{eq:real-log-pack} (for $\F = \R$, $d_{\R} = 1$) and its complex counterpart (for $\F = \C$, $d_{\C} = 2$, where $N_{\mathrm{head}}^{\C} \le (1 + \frac{2(1+B_\tau)}{\varepsilon})^{2D}$ and the volume exponent in \eqref{eq:real-half-vol} is $m_0$ rather than $m_0/2$) hold verbatim for every finite $n > k \ge 1$ and every $\tau \in (0, 1)$ (and $\tau = 0$ at $k = 1$). Substituting the optimal $(\beta_*, \theta_*)$ gives \eqref{eq:finite-n-linear} directly! For $k \ge 2$ and large $n$, let $\varepsilon = 1 - \copt^{\F}(n, k) > 0$. Because $\varepsilon \ge \Omega_k(1/\ln n)$, $\ln(1 + 2(1 + \sqrt{k/(1-\tau)})/\varepsilon) = O(\ln\ln n + \ln k)$. Expanding $\frac{1}{1-\tau} = 1 + \tau + \frac{\tau^2}{1-\tau}$ (Lean Theorem~24) and balancing the head term $\frac{d_{\F}(k-1)}{\tau}\ln\ln n$ against the rounding penalty $\tau\cdot\frac{\kappa_*^{\F} k}{\varepsilon} \asymp \tau\ln n$ via AM--GM (Lean Theorem~23, \texttt{C13}) at $\tau_* := \sqrt{\frac{k\ln\ln n}{\ln n}} \in (0, \frac{1}{2})$ gives
+\[
+  \ln n \;\le\; \frac{\kappa_*^{\F} k}{\varepsilon}\left(1 + O\!\left(\sqrt{\frac{k\,\ln\ln n}{\ln n}}\right) + O\!\left(\sqrt{\varepsilon}\right)\right),
+\]
+and since $\sqrt{\varepsilon} = O(\sqrt{k/\ln n}) = o(\sqrt{k\ln\ln n / \ln n})$, rearranging proves \eqref{eq:second-order}.
+
+\textbf{(b) Universal dimension-free Ky Fan spectral tail decay.} Let $\{\ket{\psi_i}\}_{i=1}^n \subset \F^d$ be non-$k$-antidistinguishable, let $Z = Z_+ \oplus (-|Z_-|)$ be the invertible normalized dual witness of Theorem~\ref{thm:linear-law}(a) ($\rank(Z_+) = r \in \{1, \dots, k\}$, $|Z_-| = \diag(t_1, \dots, t_m)$ ordered $t_1 \ge t_2 \ge \dots \ge t_m > 0$ with $\sum_{b=1}^m t_b < 1$, $r + m = d$), and fix any $p \in \Delta_n$ and any integer $L \ge 2k$. Write $s := L - 2k \ge 0$, so $L = 2k + s$ and $L - 2k + 1 = s + 1 \ge 1$ (Lean Theorem~26).
+
+If $s \ge m$ or $m < k$, then $d = r + m \le k + \max(s, k - 1) \le 2k + s - 1 = L - 1 < L$, so the empty sum $\sum_{j=L}^d \lambda_j(\rho(p)) = 0$ trivially obeys \eqref{eq:ky-fan-tail} (note $\sum_{a=1}^k \lambda_a(\rho(p)) > 0$ since $\Tr(\rho(p)) = 1$). Now assume $0 \le s < m$ and $m \ge k$. Because $t_1 \ge \dots \ge t_{s+1} > 0$ and $\sum_{b=1}^m t_b < 1$, pigeonhole (Lean Theorem~25) forces
+\[
+  (s + 1)\,t_{s+1} \;\le\; \sum_{b=1}^{s+1} t_b \;\le\; \sum_{b=1}^m t_b \;<\; 1 \;\implies\; t_{s+1} \;<\; \frac{1}{s + 1}.
+\]
+Let $S_{\mathrm{top}} := \{1, \dots, s\} \subset [m]$ (empty if $s = 0$), let $Q_k$ be the orthogonal projection onto the bottom $(m - k + 1)$ eigenspace of $\Sigma_{\tilde{v}}(p) = \sum_{i=1}^n p_i \tilde{v}_i \tilde{v}_i^*$ ($\rank(I_m - Q_k) = k - 1$), and define the subspace
+\[
+  E_s \;:=\; \F^r \;\oplus\; \operatorname{span}\{e_1^{(-)}, \dots, e_s^{(-)}\} \;+\; |Z_-|^{1/2}\operatorname{range}(I_m - Q_k) \;\subset\; \F^d.
+\]
+Its dimension obeys $q := \dim_{\F}(E_s) \le r + s + (k - 1) \le 2k - 1 + s = L - 1$ (Lean Theorem~30). Decomposing each $\tilde{v}_i = (I_m - Q_k)\tilde{v}_i + Q_k\tilde{v}_i$ and splitting $Q_k\tilde{v}_i$ along $S_{\mathrm{top}}$ and $S_{\mathrm{top}}^\perp$, we obtain
+\[
+  \ket{\psi_i} \;=\; \underbrace{\Bigl(u_i \oplus |Z_-|^{1/2}(I_m - Q_k)\tilde{v}_i + 0 \oplus \Pi_{S_{\mathrm{top}}}|Z_-|^{1/2}Q_k\tilde{v}_i\Bigr)}_{\in\, E_s} \;+\; \Bigl(0 \oplus \Pi_{S_{\mathrm{top}}^\perp}|Z_-|^{1/2} Q_k\tilde{v}_i\Bigr).
+\]
+Consequently,
+\[
+  \|\Pi_{E_s^\perp}\ket{\psi_i}\|_2^2 \;\le\; \bigl\|\Pi_{S_{\mathrm{top}}^\perp}|Z_-|^{1/2} Q_k\tilde{v}_i\bigr\|_2^2 \;=\; \sum_{b=s+1}^m t_b\,\bigl|(Q_k\tilde{v}_i)_b\bigr|^2 \;\le\; t_{s+1}\,\|Q_k\tilde{v}_i\|_2^2.
+\]
+Summing over $i = 1, \dots, n$ with weights $p_i$, applying Ky Fan's minimum principle ($\sum_{j=L}^d \lambda_j(\rho(p)) \le \sum_{j=q+1}^d \lambda_j(\rho(p)) \le \Tr(\Pi_{E_s^\perp}\rho(p))$ since $q \le L - 1$), and invoking Theorem~\ref{thm:linear-law}(a) \eqref{eq:rank-free-tail} gives
+\begin{align*}
+  \sum_{j=L}^d \lambda_j\bigl(\rho(p)\bigr)
+  &\;\le\; \Tr\bigl(\Pi_{E_s^\perp}\rho(p)\bigr)
+  \;\le\; t_{s+1}\sum_{i=1}^n p_i \|Q_k\tilde{v}_i\|_2^2
+  \;=\; t_{s+1}\,\Tail_k\bigl(\Sigma_{\tilde{v}}(p)\bigr) \\
+  &\;\le\; t_{s+1}\cdot k\sum_{i=1}^n p_i \|u_i\|_2^2
+  \;<\; \frac{k}{s + 1}\,\Tr\bigl(\Pi_+\rho(p)\Pi_+\bigr).
+\end{align*}
+Finally, because $\rank(\Pi_+) = r \le k$, Ky Fan's maximum principle yields $\Tr(\Pi_+\rho(p)\Pi_+) \le \sum_{a=1}^r \lambda_a(\rho(p)) \le \sum_{a=1}^k \lambda_a(\rho(p)) \le 1$, proving \eqref{eq:ky-fan-tail}! Consistency across all Woodbury lifts and equiangular boundaries, together with concrete witnesses beating $\lambda_{\max} \le \frac{1}{k+1}$ (e.g.\ $k = 2, d = 100, \lambda_1 = \frac{2}{5}$ and $k = 2, d = 1{,}000, \lambda_1 = \frac{9}{10}$), is certified in \texttt{C10--C11, C15} and Lean Theorems~27--29.
+\end{proof}
+
+\section{Formal Verification in Lean~4.36.0 and AST-Pure Exact-\texorpdfstring{$\Q$}{Q} Certificates}
+
+Maintaining a transparent boundary between analytic arguments and mechanized certificates:
+\begingroup
+\tolerance=800
+\emergencystretch=2em
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2em]
+  \item \textbf{Analytic Arguments (Sections~2--4):} Matrix Determinant Lemma, Cauchy--Binet expansion, and Fischer's inequality in general dimension $m$ in Theorem~\ref{thm:cbs-tail}(a); Sion's Minimax Theorem and Ky Fan's variational principles in Theorems~\ref{thm:cbs-tail}(b) and~\ref{thm:finite-kyfan}(b); extreme-point convexity on $\Delta_k$ in Theorem~\ref{thm:cbs-tail}(c); and the $\R^{m_0}$ / $\C^{m_0}$ truncated ellipsoid volume packing in Theorems~\ref{thm:linear-law}(b) and~\ref{thm:real-duality}.
+  \item \textbf{Standalone Zero-Import Lean~4.36.0 Kernel:} The file {\footnotesize\texttt{lean/\allowbreak QuantumK\allowbreak Linear\allowbreak Subcritical\allowbreak Law.lean}} compiles cleanly under {\footnotesize\texttt{-Dwarning\allowbreak AsError=true}} (\texttt{EXIT 0}), proving \textbf{30 substantive constructive theorems} (\texttt{0 sorry}, \texttt{0 Classical.\allowbreak choice}, audited via \texttt{\#print axioms}), including arbitrary-list inductive proofs of $k e_k \ge \Tail_k \cdot e_{k-1}$ (Theorem~3), rank-free $\lambda_a$-averaging (Theorem~9), and eigenvalue pigeonhole (Theorem~25); exact $2\times 2$ Matrix Determinant Lemma (Theorem~4), $3\times 3$ bordered Fischer bound (Theorem~5), regular $m$-simplex saturation and even/odd $\Delta_k$ widths (Theorems~6--7), coordinate-wise Titu and Cauchy--Schwarz $\kappa_*$ minimization (Theorems~13--14), real half-exponent volume invariance and $k = 1$ halving (Theorems~17--22), finite-$n$ AM--GM threshold balancing (Theorems~23--24), universal Woodbury Ky Fan consistency across all $(D, k, L)$ (Theorem~27), and concrete high-$\lambda_1$ Ky Fan certification witnesses (Theorems~28--29).
+  \item \textbf{AST-Pure Exact-$\Q$ Verifier (\texttt{C01--C16}) and 40 Adversarial \texttt{pytest} Checks:} Audited by \texttt{C16} (zero float literals, zero \texttt{float()}, zero \texttt{/} or \texttt{**}, zero numerical imports), {\footnotesize\texttt{verify\_k\_linear\_\allowbreak subcritical\_law.py}} certifies exact-$\Q$ Matrix Determinant Lemma, Cauchy--Binet, and Fischer checks on rational $k$-secant configurations (\texttt{C01}), $k e_k \ge \Tail_k e_{k-1}$ spectra (\texttt{C02}), all $325$ pairs $1 \le k \le m \le 25$ of regular $m$-simplex saturation (\texttt{C03}), exact odd/even $\Delta_k$ widths for $k = 1\dots 30$ (\texttt{C04}), rank-free $\lambda_a$-averaging (\texttt{C05}), two-sided brackets $\kappa_*^{\C} \in (5.28822, 5.28823)$ and $\kappa_*^{\R} \in (2.64411, 2.64412)$ (\texttt{C06}), three-generation compression ratios (\texttt{C07--C08}), Titu and real half-exponent bounds (\texttt{C09}), universal Woodbury and equiangular Ky Fan consistency (\texttt{C10, C15}), high-$\lambda_1$ Ky Fan witnesses (\texttt{C11}), and threshold rounding / finite-$n$ balancing (\texttt{C12--C14}), backed by $40$ adversarial \texttt{pytest} checks spanning real/complex random $k$-secant sets, rank-$r$ dual witnesses, and simplex Monte Carlo verification.
+\end{enumerate}
+\endgroup
+
+\section{Open Problems}
+
+\begin{openproblem}[Closing the Final Linear $O(k)$ vs.\ $\Omega(1)$ Subcritical $k$-Gap]
+Theorems~\ref{thm:linear-law} and~\ref{thm:real-duality} compress the subcritical corridor for every $k \ge 1$ to $[1 - o_k(1),\; \kappa_* k]$ over $\C$ and $[\frac{1}{2} - o_k(1),\; \frac{\kappa_*}{2} k]$ over $\R$. Does the true limit $C^*(k) := \lim_{n\to\infty}(\ln n)(1 - \copt^{\C}(n, k))$ grow linearly as $\Theta(k)$ (requiring a higher-rank $r = \Theta(k)$ non-Woodbury lifting construction) or stay bounded $O(1)$ as $k \to \infty$?
+\end{openproblem}
+
+\begin{openproblem}[Exact Dimension-$(k-1)$ Non-Pivot $k$-Secant Radius $R_{\mathrm{secant}}(k)$]
+Theorem~\ref{thm:cbs-tail} pins the fractional width $d_{k-1}^{\mathrm{frac}}(X) \le \sqrt{k}$ (exact on $\Delta_m$) and the $(2k - 2)$-dimensional width within $[\sqrt{k + \mathbf{1}_{2\mid k}},\, \sqrt{2k}]$. Can randomized/restricted-invertibility rounding of the Sion minimax operator $P^* \in \mathcal{P}_{k-1}$ to an \emph{exact} $(k - 1)$-dimensional subspace prove $R_{\mathrm{secant}}(k) = \Theta(\sqrt{k})$ (or even $R_{\mathrm{secant}}(k) = \sqrt{k + \mathbf{1}_{2\mid k}}$ identically)?
+\end{openproblem}
+
+\begin{openproblem}[Sharpness of the Ky Fan Tail Exponent $O(k / L)$ and R\'enyi-$2$ Purity]
+Theorem~\ref{thm:finite-kyfan}(b) proves universal decay $\sum_{j=L}^d \lambda_j(\rho(p)) < \frac{k}{L - 2k + 1}\sum_{a=1}^k \lambda_a(\rho(p))$ for every non-$k$-antidistinguishable ensemble in any dimension $d$, matching Woodbury lifts $\Theta(k/D)$ in scaling. Can the $2k - 1$ offset be sharpened to $k$ (matching $d \ge k + 1$), and can Ky Fan tail concentration be integrated into a resolution of the Master R\'enyi-$2$ Purity Conjecture ($\Tr(\rho^2) \le \frac{1}{k+1} \implies k$-antidistinguishable) for $k \ge 2$?
+\end{openproblem}
+
+{\raggedright
+\begin{thebibliography}{10}
+\bibitem{PBR12}
+M.~F.~Pusey, J.~Barrett, and T.~Rudolph,
+\emph{On the reality of the quantum state},
+Nature Physics \textbf{8}, 475--478 (2012).
+
+\bibitem{BJOP14}
+S.~Bandyopadhyay, R.~Jain, J.~Oppenheim, and C.~Perry,
+\emph{Conclusive exclusion of quantum states},
+Phys.\ Rev.\ A \textbf{89}, 022336 (2014).
+
+\bibitem{Heinosaari2018}
+T.~Heinosaari and O.~Kerppo,
+\emph{Antidistinguishability of pure quantum states},
+J.\ Phys.\ A: Math.\ Theor.\ \textbf{51}, 365303 (2018).
+
+\bibitem{Johnston2025}
+N.~Johnston, V.~Russo, and J.~Sikora,
+\emph{Tight bounds for antidistinguishability and circulant symmetry breaking},
+Quantum \textbf{9}, 1622 (2025).
+
+\bibitem{Eriksson2026Asymp}
+L.~Eriksson,
+\emph{Exact two-sided $\Theta(1/\ln n)$ asymptotic law and unconditional convergence $\lim c_{\mathrm{opt}}(n) = 1$ for quantum state antidistinguishability},
+AIRR \texttt{ARR-2026-417E7GZQZC82YSPM} (2026).
+
+\bibitem{Eriksson2026KAnti}
+L.~Eriksson,
+\emph{Exact quantum $k$-antidistinguishability ($k$-state exclusion): Cauchy--Binet hypersimplex criterion, full-spark Grassmannian collapse, and the complete $(n, k)$ phase transition},
+AIRR \texttt{ARR-2026-1K20N0WC7W89YSCZ} (2026).
+
+\bibitem{Eriksson2026KSubcrit}
+L.~Eriksson,
+\emph{Unconditional subcritical convergence $\lim_{n\to\infty} c_{\mathrm{opt}}(n, k) = 1$, exact two-sided $\Theta_k(1/\ln n)$ asymptotic law, and fixed-dimension real-vs.-complex separation for quantum $k$-antidistinguishability},
+AIRR \texttt{ARR-2026-6CE92TMN2691MV84} (2026).
+
+\bibitem{Eriksson2026KPoly}
+L.~Eriksson,
+\emph{Polynomial subcritical confinement, sharp linear $k$-secant pivot geometry, probabilistic $k$-sum sphere lifting, and exact two-sided real-vs.-complex asymptotics for quantum $k$-antidistinguishability},
+AIRR \texttt{ARR-2026-6VVM0R0WY28ZTAYF} (2026).
+\end{thebibliography}
+}
+
+\end{document}
