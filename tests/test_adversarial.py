@@ -78,6 +78,22 @@ class TestCauchyBinetSionSpectralTail:
             tail_k = float(np.sum(evals_S[k - 1:]))
             assert tail_k <= k * A + 1e-7
 
+    def test_complex_conjugation_exact_phi_i_gram_identity(self):
+        # Verify Step 2 exact identity with phi_i = (alpha_i, v_i) (NO conjugation in phi_i!):
+        # Witness: v_1 = (1, 0)^T, v_2 = (i, 1)^T, c = (1, i)^T, alpha_1 = 1/2, alpha_2 = -i/2
+        # satisfies sum c_i alpha_i = 1, ||V c||_2 = 1, det(G_S) = 1, det(G_S + alpha_S alpha_S^*) = 9/4 >= 2!
+        V = np.array([[1.0, 1j], [0.0, 1.0]], dtype=complex)
+        alpha = np.array([0.5, -0.5j], dtype=complex)
+        c = np.array([1.0, 1j], dtype=complex)
+        assert abs(np.sum(c * alpha) - 1.0) < 1e-12
+        assert abs(np.linalg.norm(V @ c) - 1.0) < 1e-12
+        G = V.conj().T @ V
+        alpha_S = np.conj(alpha)[:, None]
+        Phi = np.vstack([alpha[None, :], V])
+        Gram_Phi = Phi.conj().T @ Phi
+        assert np.allclose(Gram_Phi, G + alpha_S @ alpha_S.conj().T, atol=1e-12)
+        assert np.real(np.linalg.det(Gram_Phi)) >= 2.0 * np.real(np.linalg.det(G)) - 1e-12
+
     @pytest.mark.parametrize("m,k", [(2, 2), (3, 2), (3, 3), (4, 2), (4, 3), (5, 3), (6, 4)])
     def test_regular_m_simplex_exact_tail_saturation(self, m, k):
         # Regular m-simplex in R^m with circumradius^2 = k*m/(m - k + 1)

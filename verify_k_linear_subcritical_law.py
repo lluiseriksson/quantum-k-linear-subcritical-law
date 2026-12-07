@@ -182,7 +182,7 @@ def C01_matrix_det_lemma_and_cauchy_binet_exact_Q() -> dict:
 
 def C02_symmetric_polynomial_tail_inequality_grid() -> dict:
     """Certify exact universal inequality k * e_k(lambda) >= Tail_k(lambda) * e_{k-1}(lambda)
-    across 150 ordered rational spectra for m = 2..7 and k = 1..m."""
+    across 38 ordered rational spectrum-order pairs for m = 4..7 and k = 1..m."""
     spectra = [
         [F(10), F(5), F(2), F(1)],
         [F(100), F(10), F(3), F(3), F(1)],
@@ -339,7 +339,7 @@ def C07_linear_collapse_vs_cycle9_and_cycle10_exact() -> dict:
 
 def C08_two_sided_corridor_ratios_complex_and_real() -> dict:
     """Certify exact two-sided corridor ratios U^F(k) / L^F(k) are IDENTICAL for C and R
-    and drop dramatically to <= 44.5 (k=2), <= 62.9 (k=3), <= 81.0 (k=4), <= 188.5 (k=10), <= 176.6 (k=13)!"""
+    and drop dramatically to < 45 (k=2), < 63 (k=3), < 81 (k=4), < 189 (k=10), < 231 (k=13), < 310 (k=20)!"""
     kapC_hi = F(528823, 100000)
     kapR_hi = kapC_hi * F(1, 2)
     # Using certified lower bounds on L^C(k) from Cycle #10:
@@ -365,7 +365,7 @@ def C08_two_sided_corridor_ratios_complex_and_real() -> dict:
 
 def C09_titu_and_real_half_exponent_packing_exact() -> dict:
     """Certify coordinate-wise Titu's lemma and exact real half-exponent packing ratio
-    across 200 rational (B^2, t_b, R_pack^2, theta) tuples."""
+    across 144 rational (B^2, t_b, R_pack^2, theta, z, w) tuples."""
     checked = 0
     for theta in (F(1, 3), F(1, 2), F(3, 5), F(2, 3)):
         for bt in (F(1, 10), F(1, 2), F(2), F(5)):

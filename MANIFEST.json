@@ -124,16 +124,16 @@
   },
   "files": {
     "verify_k_linear_subcritical_law.py": {
-      "sha256": "ac84e9ab6ba94e821b9b83a4185a19dc10de543c5784ead6b8ddfec6b7e83b8b",
-      "bytes": 25638
+      "sha256": "bb7ebf6e4354522e3a391b943dd0322f19721e5cafb0ccedaadf84a77141de44",
+      "bytes": 25655
     },
     "lean/QuantumKLinearSubcriticalLaw.lean": {
       "sha256": "c0b012135f9cdb8c7d2957452093d043b8ef27627b4b6e18f50fc252fab4b75e",
       "bytes": 27310
     },
     "tests/test_adversarial.py": {
-      "sha256": "d082880c813a3a2ee83780a74bc0ca397422522f4e416240e85b692ec6a20714",
-      "bytes": 11692
+      "sha256": "1f910931ff2f9725b0d051516d7ce1a542db0218f373e1b8923344b40a4a9a53",
+      "bytes": 12654
     },
     "scripts/generate_figures.py": {
       "sha256": "bba660bf74ac51a6f354e19cd6181dade9e55262e11193cdc5c42f92f9c83895",
